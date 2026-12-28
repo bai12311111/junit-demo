@@ -61,6 +61,13 @@ java-junit-demo
 - 用 `junit` 插件归档 `target/surefire-reports/TEST-*.xml`；
 - 构建成功 / 失败在 `post` 中分别给出提示。
 
+### 3. GitHub Actions（`.github/workflows/ci.yml`）
+
+- 触发条件：推送到 `main` 分支或发起 Pull Request；
+- 运行环境：`ubuntu-latest`，通过 `actions/setup-java` 安装 JDK 11（Temurin），缓存 Maven 依赖；
+- 步骤：检出代码 → 设置 JDK 11 → `mvn -B clean test` 编译并运行 JUnit 单元测试 → 归档 `target/surefire-reports/` 测试报告；
+- 推送后在仓库 **Actions** 页面查看流水线状态，绿色对勾即表示编译与全部测试通过。
+
 ## 五、测试覆盖点
 
 - 正常输入：加法、减法、乘法、除法、反转、判空、统计字母；
