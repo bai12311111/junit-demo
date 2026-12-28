@@ -1,0 +1,27 @@
+# GitLab CI/CD 配置：提交代码后自动编译并运行 JUnit 单元测试
+# 熟悉 GitLab CI/CD 工具使用
+stages:
+  - build
+  - test
+
+#  Maven 编译打包
+build:
+  stage: build
+  image: maven:3.9-eclipse-temurin-11
+  script:
+    - mvn clean package -DskipTests
+  artifacts:
+    paths:
+      - target/*.jar
+
+# 运行 JUnit 单元测试，生成测试报告
+test:
+  stage: test
+  image: maven:3.9-eclipse-temurin-11
+  script:
+    - mvn test
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - target/surefire-reports/TEST-*.xml

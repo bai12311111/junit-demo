@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>JUnit 测试结果</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1e1e1e;
+    font-family: "Consolas", "Courier New", "Microsoft YaHei", monospace;
+    padding: 24px;
+    width: 1180px;
+  }
+  .terminal {
+    background: #0c0c0c;
+    border: 1px solid #333;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  }
+  .titlebar {
+    background: #2d2d2d;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .r { background: #ff5f57; } .y { background: #febc2e; } .g { background: #28c840; }
+  .titlebar .t { color: #ccc; font-size: 13px; margin-left: 10px; }
+  .body { padding: 20px 24px; font-size: 15px; line-height: 1.7; color: #d4d4d4; }
+  .cmd { color: #569cd6; }
+  .info { color: #9cdcfe; }
+  .ok { color: #4ec9b0; }
+  .warn { color: #dcdcaa; }
+  .dim { color: #808080; }
+  .pass { color: #28c840; font-weight: bold; }
+  .head { color: #c586c0; }
+  pre { white-space: pre-wrap; font-family: inherit; }
+  .summary {
+    margin-top: 14px;
+    padding: 14px 18px;
+    border: 1px solid #28c84055;
+    border-radius: 8px;
+    background: #16291a;
+  }
+  .summary .big { color: #28c840; font-size: 18px; font-weight: bold; }
+  table { border-collapse: collapse; margin-top: 10px; width: 100%; font-size: 14px; }
+  th, td { padding: 6px 12px; border-bottom: 1px solid #2a2a2a; text-align: left; }
+  th { color: #9cdcfe; }
+  td.num { text-align: right; color: #d4d4d4; }
+  .badge { color: #28c840; }
+</style>
+</head>
+<body>
+<div class="terminal">
+  <div class="titlebar">
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    <span class="t">PowerShell — java-junit-demo</span>
+  </div>
+  <div class="body">
+<pre><span class="cmd">PS C:\Users\Administrator\Doubao\chats\2026-12-28\new-chat\java-junit-demo&gt;</span> mvn clean test
+
+<span class="info">[INFO]</span> Scanning for projects...
+<span class="info">[INFO]</span> --------------------<span class="head"> com.example:java-junit-demo </span>--------------------
+<span class="info">[INFO]</span> Building java-junit-demo 1.0.0
+<span class="info">[INFO]</span> --------------------<span class="warn"> jar </span>---------------------------------
+<span class="info">[INFO]</span> Compiling 2 source files with javac [debug target 11] to target\classes
+<span class="info">[INFO]</span> Compiling 2 source files with javac [debug target 11] to target\test-classes
+
+<span class="head">-------------------------------------------------------</span>
+<span class="head"> T E S T S</span>
+<span class="head">-------------------------------------------------------</span>
+<span class="info">[INFO]</span> Running com.example.util.CalculatorTest
+<span class="ok">[INFO]</span> Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.059 s -- in com.example.util.CalculatorTest
+<span class="info">[INFO]</span> Running com.example.util.StringUtilsTest
+<span class="ok">[INFO]</span> Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.example.util.StringUtilsTest
+
+<span class="info">[INFO]</span> Results:
+<span class="info">[INFO]</span>
+</pre>
+
+<table>
+  <tr><th>测试类</th><th>用例数</th><th>失败</th><th>错误</th><th>跳过</th><th>结果</th></tr>
+  <tr><td>CalculatorTest</td><td class="num">9</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="badge">通过</td></tr>
+  <tr><td>StringUtilsTest</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="badge">通过</td></tr>
+</table>
+
+<div class="summary">
+<pre><span class="big">Tests run: 12, Failures: 0, Errors: 0, Skipped: 0</span>
+
+<span class="info">[INFO]</span> ------------------------------------------------------------------------
+<span class="pass">[INFO] BUILD SUCCESS</span>
+<span class="info">[INFO]</span> ------------------------------------------------------------------------
+<span class="dim">[INFO] Total time:  1.583 s</span>
+<span class="dim">[INFO] Finished at: 2026-12-28T08:42:52+08:00</span>
+</pre>
+</div>
+  </div>
+</div>
+</body>
+</html>
